@@ -1,0 +1,7 @@
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+main
+.DS_Store
