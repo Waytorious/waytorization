@@ -1,28 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
-#ifdef _WIN32
-#include <windows.h>
-#define LIB1 "lib1.dll"
-#define LIB2 "lib2.dll"
-
-void LoadRun(const char *s) {
-    void *lib = LoadLibrary(s);
-    if (!lib) {
-        printf("cannot open library '%s'\n", s);
-        return;
-    }
-    void (*fun)(void) = (void (*)(void))GetProcAddress((HINSTANCE)lib, "func");
-    if (fun == NULL) {
-        printf("cannot load function func\n");
-    } else {
-        fun();
-    }
-    FreeLibrary((HINSTANCE)lib);
-}
-#else
 #include <dlfcn.h>
+
 #ifdef __APPLE__
 #define LIB1 "./lib1.dylib"
 #define LIB2 "./lib2.dylib"
@@ -45,7 +25,6 @@ void LoadRun(const char *s) {
     }
     dlclose(lib);
 }
-#endif
 
 int main() {
     srand(time(NULL));
