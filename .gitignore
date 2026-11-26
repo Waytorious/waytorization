@@ -3,5 +3,7 @@
 *.dylib
 *.dll
 *.exe
+*.docx
+*.pdf
 main
 .DS_Store

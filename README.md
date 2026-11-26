@@ -126,12 +126,13 @@ git checkout main
 1. **Регистрация:** открыть `https://github.com`, нажать *Sign up*, указать email, пароль, имя пользователя (например, `Waytorious`) и подтвердить учётную запись.
 2. **Создание удалённого репозитория:** нажать `+` → *New repository*, задать имя репозитория, выбрать видимость (*Public* / *Private*) и нажать *Create repository*.
 3. **Настройка аутентификации:** добавить SSH-ключ (`~/.ssh/id_ed25519.pub`) в *Settings → SSH and GPG keys* или авторизоваться через GitHub CLI (`gh auth login`).
-4. **Привязка локального репозитория и отправка изменений:**
+4. **Привязка локального репозитория и отправка изменений в `Waytorious/waytorization`:**
    ```bash
-   git remote add origin https://github.com/<username>/<repo>.git
-   git push -u origin main
-   git push origin --all
+   git remote add origin https://github.com/Waytorious/waytorization.git
+   git push --force-with-lease -u origin main
+   git push -u origin no-windows no-linux
    ```
+   Привязанный удалённый репозиторий: `https://github.com/Waytorious/waytorization`.
 5. **Дальнейшая работа:** получение обновлений через `git fetch` / `git pull`, отправка новых коммитов и веток через `git push`, просмотр коммитов, веток и Pull Requests в веб-интерфейсе GitHub.
 
 ---
